@@ -77,6 +77,22 @@ export ANTHROPIC_API_KEY=<your-key>
 
 ---
 
+## 3-Minute Demo Procedure
+
+```bash
+# Re-install editable package if .venv is fresh
+.venv/bin/pip install -e ".[dev]"
+```
+
+1. **Minute 0:00–0:45 — Eval Release Gates:** Run `.venv/bin/rca-platform eval` to show all 9 labelled CI/CD failure cases and critical failure-class slices passing (`1.00`).
+2. **Minute 0:45–1:45 — Live Failure Investigation (CLI & Web Gateway):**
+   - Run `.venv/bin/rca-platform investigate --principal alice-sre --tenant acme-fin --repo acme-fin/payments-api --env staging --run-id run-1001` to produce a structured 13-field `InvestigationReport` referencing `INC-442`.
+   - Start the FastAPI Experience Gateway + dashboard with `.venv/bin/rca-platform serve` and open `http://127.0.0.1:8080`.
+3. **Minute 1:45–2:30 — Governed Tool Contracts & Audit Chain:** Run `.venv/bin/rca-platform mcp-tools` and `.venv/bin/rca-platform audit-verify` to demonstrate allow-listed MCP tool schemas and hash-chained audit verification.
+4. **Minute 2:30–3:00 — Profile Rollback:** Run `.venv/bin/rca-platform rollback-profile --profile v1.1.0-canary` and then `.venv/bin/rca-platform rollback-profile --profile v1.0.0` to show independent artifact rollback.
+
+---
+
 ## How It Works
 
 1. **Trigger & Identity** (`api/app.py`, `security/identity_policy.py`) — Authenticates principal and authorizes `(tenant, repo, environment)` before entering the workflow.

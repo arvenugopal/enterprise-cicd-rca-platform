@@ -1,0 +1,13 @@
+.git
+.venv
+.rca_platform
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+.coverage
+.env
+.env.*
+terraform/.terraform
+*.tfstate*
+docs

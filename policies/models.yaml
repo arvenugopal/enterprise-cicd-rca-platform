@@ -1,0 +1,56 @@
+version: "1.0.0"
+models:
+  - id: "mock-rca-reasoner-v1"
+    provider: "mock"
+    region: "us-east-1"
+    tier: "standard"
+    supports_structured_output: true
+    data_residency_approved: true
+    max_context_tokens: 128000
+    prompt_cost_per_1k: 0.001
+    completion_cost_per_1k: 0.002
+    eligible_tasks: ["plan", "evaluate", "replan", "synthesize"]
+
+  - id: "mock-rca-fast-v1"
+    provider: "mock"
+    region: "us-east-1"
+    tier: "fast"
+    supports_structured_output: true
+    data_residency_approved: true
+    max_context_tokens: 64000
+    prompt_cost_per_1k: 0.0002
+    completion_cost_per_1k: 0.0006
+    eligible_tasks: ["plan", "evaluate", "replan"]
+
+  - id: "claude-sonnet-4-5"
+    provider: "anthropic"
+    region: "us-east-1"
+    tier: "frontier"
+    supports_structured_output: true
+    data_residency_approved: true
+    max_context_tokens: 200000
+    prompt_cost_per_1k: 0.003
+    completion_cost_per_1k: 0.015
+    eligible_tasks: ["plan", "evaluate", "replan", "synthesize"]
+
+  - id: "gpt-4o-mini"
+    provider: "openai"
+    region: "us-east-1"
+    tier: "fast"
+    supports_structured_output: true
+    data_residency_approved: true
+    max_context_tokens: 128000
+    prompt_cost_per_1k: 0.00015
+    completion_cost_per_1k: 0.0006
+    eligible_tasks: ["plan", "evaluate", "replan", "synthesize"]
+
+  - id: "unapproved-shadow-model"
+    provider: "external"
+    region: "ap-southeast-9"
+    tier: "fast"
+    supports_structured_output: false
+    data_residency_approved: false
+    max_context_tokens: 8000
+    prompt_cost_per_1k: 0.00001
+    completion_cost_per_1k: 0.00002
+    eligible_tasks: ["synthesize"]

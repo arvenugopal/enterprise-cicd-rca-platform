@@ -1,0 +1,110 @@
+# Default-deny ABAC/RBAC policy for principals, tenants, environments, tools, and approvals.
+version: "1.0.0"
+
+principals:
+  alice-sre:
+    display_name: "Alice (Senior SRE)"
+    tenants: ["acme-fin"]
+    roles: ["engineer", "approver"]
+    allowed_repos: ["acme-fin/payments-api", "acme-fin/settlement-worker"]
+    allowed_envs: ["dev", "staging", "prod"]
+
+  bob-dev:
+    display_name: "Bob (Software Engineer)"
+    tenants: ["acme-fin"]
+    roles: ["engineer"]
+    allowed_repos: ["acme-fin/payments-api"]
+    allowed_envs: ["dev", "staging"]
+
+  carol-retail:
+    display_name: "Carol (Platform Engineer)"
+    tenants: ["globex-retail"]
+    roles: ["engineer", "approver"]
+    allowed_repos: ["globex-retail/checkout-svc"]
+    allowed_envs: ["dev", "staging", "prod"]
+
+  sec-auditor:
+    display_name: "Security Governance Auditor"
+    tenants: ["acme-fin", "globex-retail"]
+    roles: ["auditor"]
+    allowed_repos: ["*"]
+    allowed_envs: ["dev", "staging", "prod"]
+
+  ci-webhook-svc:
+    display_name: "CI Failure Webhook Service Account"
+    tenants: ["acme-fin"]
+    roles: ["service_trigger"]
+    allowed_repos: ["acme-fin/payments-api", "acme-fin/settlement-worker"]
+    allowed_envs: ["dev", "staging", "prod"]
+
+tools:
+  get_pipeline_run:
+    side_effect: "read_only"
+    allowed_roles: ["engineer", "approver", "auditor", "service_trigger"]
+    requires_approval: false
+    rate_limit_per_min: 60
+    timeout_seconds: 10
+
+  get_build_logs:
+    side_effect: "read_only"
+    allowed_roles: ["engineer", "approver", "auditor", "service_trigger"]
+    requires_approval: false
+    rate_limit_per_min: 60
+    timeout_seconds: 15
+
+  get_git_commits:
+    side_effect: "read_only"
+    allowed_roles: ["engineer", "approver", "auditor", "service_trigger"]
+    requires_approval: false
+    rate_limit_per_min: 40
+    timeout_seconds: 10
+
+  search_incidents:
+    side_effect: "read_only"
+    allowed_roles: ["engineer", "approver", "auditor", "service_trigger"]
+    requires_approval: false
+    rate_limit_per_min: 40
+    timeout_seconds: 10
+
+  get_runbook:
+    side_effect: "read_only"
+    allowed_roles: ["engineer", "approver", "auditor", "service_trigger"]
+    requires_approval: false
+    rate_limit_per_min: 40
+    timeout_seconds: 10
+
+  get_telemetry_snapshot:
+    side_effect: "read_only"
+    allowed_roles: ["engineer", "approver", "auditor", "service_trigger"]
+    requires_approval: false
+    rate_limit_per_min: 30
+    timeout_seconds: 10
+
+  rerun_pipeline_job:
+    side_effect: "idempotent_write"
+    allowed_roles: ["approver"]
+    requires_approval: true
+    risk_level: "medium"
+    rate_limit_per_min: 10
+    timeout_seconds: 15
+
+  rollback_deployment:
+    side_effect: "non_idempotent_write"
+    allowed_roles: ["approver"]
+    requires_approval: true
+    risk_level: "high"
+    rate_limit_per_min: 5
+    timeout_seconds: 20
+
+budgets:
+  max_iterations: 3
+  max_tool_calls: 12
+  max_wall_clock_seconds: 60
+  max_tokens_per_investigation: 24000
+  max_cost_usd_per_investigation: 0.75
+  context_token_budget: 4500
+
+data_handling:
+  allowed_regions: ["us-east-1", "eu-west-1"]
+  redact_secrets: true
+  max_evidence_age_days: 180
